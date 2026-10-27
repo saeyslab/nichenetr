@@ -544,7 +544,12 @@ classification_evaluation_continuous_pred = function(prediction,response, iregul
 
   performance = performance %>% replace_na(list(recall=0, precision=1))
 
-  aupr = caTools::trapz(performance$recall, performance$precision)
+  # Step-wise AUPR (average precision, as in sklearn's average_precision_score):
+  # each recall step is weighted by the precision reached at the end of that step. 
+  # The previous implementation (caTools::trapz) drew straight lines between points, which inflates the area when many genes share one score
+  # precision[-1] skips the artificial first point (recall 0, precision 1) just as sklearn's implementation
+  aupr = sum(diff(performance$recall) * performance$precision[-1])
+  
   pos_class = sum(response)
   total = length(response)
   aupr_random = pos_class/total
