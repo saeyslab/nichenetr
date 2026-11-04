@@ -56,5 +56,6 @@ Suggests:
     mco,
     parallel,
     covr,
-    sf
+    sf,
+    ggrepel
 VignetteBuilder: knitr
