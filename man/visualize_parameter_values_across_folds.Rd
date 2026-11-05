@@ -29,7 +29,7 @@ forbidden_gr <- bind_rows(
 gr_network_subset <- gr_network \%>\% setdiff(forbidden_gr)
 run_nsga2R_cluster(model_evaluation_optimization_nsga2r, varNo=n_param, objDim=n_obj,
     lowerBounds=lower_bounds, upperBounds=upper_bounds, popSize = 360, tourSize = 2, generations = 15, ncores = 8,
-    source_names = source_names, algorithm = "PPR", correct_topology = FALSE, lr_network = lr_network, sig_network = lr_network, gr_network = gr_network_subset,
+    source_names = source_names, algorithm = "PPR", correct_topology = FALSE, lr_network = lr_network, sig_network = sig_network, gr_network = gr_network_subset,
     settings = settings, secondary_targets = FALSE, remove_direct_links = "no",  damping_factor = NULL)
 })
 
