@@ -636,7 +636,8 @@ run_nsga2R_cluster = function (fn, varNo, objDim, lowerBounds = rep(-Inf, varNo)
     # childAfterM_old = childAfterM
     # childAfterM_classic <- cbind(childAfterM, t(apply(childAfterM,
     # 1, fn)))
-    childAfterM <- cbind(childAfterM, t(parallel::mclapply(split(childAfterM, 1:nrow(childAfterM)), fn, mc.cores = ncores) %>% unlist() %>% matrix(nrow = objDim)))
+    # forward the data arguments (source_names, networks, settings, ...) to fn, like the initial population does
+    childAfterM <- cbind(childAfterM, t(parallel::mclapply(split(childAfterM, 1:nrow(childAfterM)), fn, mc.cores = ncores, ...) %>% unlist() %>% matrix(nrow = objDim)))
 
     cat("Rt = Pt + Qt")
     cat("\n")
